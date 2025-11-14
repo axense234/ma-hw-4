@@ -49,13 +49,16 @@ ln2 = math.log(2)
 
 orig_sums = original_series(N)
 
-p1q2_sums = rearranged_partial_sums(1, 2, N)
-p2q1_sums = rearranged_partial_sums(2, 1, N)
+p = int(input("p: "))
+q = int(input("q: "))
+
+first_sums = rearranged_partial_sums(p, q, N)
+second_sums = rearranged_partial_sums(q, p, N)
 
 plt.figure(figsize=(10, 6))
 plt.plot(range(1, N + 1), orig_sums, label='Original (p=1,q=1)')
-plt.plot(range(1, N + 1), p1q2_sums, label='Rearranged p=1,q=2')
-plt.plot(range(1, N + 1), p2q1_sums, label='Rearranged p=2,q=1')
+plt.plot(range(1, N + 1), first_sums, label=f'Rearranged p={p},q={q}')
+plt.plot(range(1, N + 1), second_sums, label=f'Rearranged p={q},q={p}')
 plt.axhline(y=ln2, color='black', linestyle='--', label='ln(2)')
 plt.xlabel('Number of terms')
 plt.ylabel('Partial sum')
